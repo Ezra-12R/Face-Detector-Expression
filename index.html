@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VisionSense FER Web — Deteksi Ekspresi Wajah</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Library AI Client-Side (@vladmandic/face-api) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.14/dist/face-api.js"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div>
+            <h1>VisionSense FER Web</h1>
+            <p class="subtitle">Deteksi Ekspresi Wajah Real-Time 100% di Browser (Privacy-First)</p>
+        </div>
+        <div class="status-badge" id="modelStatus">Memuat model AI...</div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Kolom Kiri: Area Kamera / Media & Kontrol -->
+        <section class="card media-panel">
+            <div class="media-stage" id="mediaStage">
+                <video id="videoFeed" autoplay muted playsinline></video>
+                <img id="imagePreview" alt="Pratinjau Gambar" hidden />
+                <canvas id="overlayCanvas"></canvas>
+                <div class="placeholder-msg" id="placeholderMsg">
+                    Klik <strong>Mulai Kamera</strong> atau unggah foto untuk memulai analisis ekspresi.
+                </div>
+            </div>
+
+            <div class="controls-bar">
+                <button id="btnStartCam" class="btn primary" disabled>Mulai Kamera</button>
+                <button id="btnStopCam" class="btn danger" disabled>Stop Kamera</button>
+                <label class="btn secondary file-btn">
+                    Unggah Foto
+                    <input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp" disabled />
+                </label>
+            </div>
+
+            <div class="settings-bar">
+                <label class="control-group">
+                    <span>Confidence Threshold: <strong id="thresholdVal">0.50</strong></span>
+                    <input type="range" id="thresholdSlider" min="0.10" max="0.95" step="0.05" value="0.50" />
+                </label>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" id="toggleLandmarks" checked />
+                    <span>Tampilkan 68 Facial Landmarks</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Kolom Kanan: Analitik & Ekspor Laporan -->
+        <section class="card analytics-panel">
+            <div class="summary-cards">
+                <div class="stat-box">
+                    <span class="stat-label">Ekspresi Dominan</span>
+                    <span class="stat-value" id="dominantEmotion">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Skor Kepercayaan</span>
+                    <span class="stat-value" id="dominantScore">0%</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Kecepatan Deteksi</span>
+                    <span class="stat-value" id="fpsCounter">0 FPS</span>
+                </div>
+            </div>
+
+            <h2>Distribusi 7 Kategori Ekspresi</h2>
+            <div class="emotion-bars" id="emotionBars">
+                <!-- Diisi secara dinamis oleh app.js -->
+            </div>
+
+            <div class="export-section">
+                <div class="session-info">
+                    Log Sesi Tersimpan: <strong id="logCount">0</strong> sampel
+                </div>
+                <div class="export-buttons">
+                    <button id="btnExportCsv" class="btn secondary" disabled>Ekspor CSV</button>
+                    <button id="btnExportJson" class="btn secondary" disabled>Ekspor JSON</button>
+                    <button id="btnClearLog" class="btn ghost" disabled>Reset Log</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
